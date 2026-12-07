@@ -1,6 +1,17 @@
 version: 2
 
 sources:
+  - name: faith_gsheet
+    database: fivetran
+    schema: FMCKENNA_GSHEET_12_3
+    tables:
+      - name: FMCKENNA_GSHEET_CUSTOMERS_12_3
+        config:
+          loaded_at_field: _fivetran_synced
+          freshness:
+            warn_after: {count: 24, period: hour}
+            error_after: {count: 48, period: hour}
+
   - name: jaffle_shop
     database: raw
     schema: raw_v2

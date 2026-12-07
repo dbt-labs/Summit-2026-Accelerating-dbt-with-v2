@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_faith_gsheet__FMCKENNA_GSHEET_CUSTOMERS_12_3
+    description: >-
+      Customer records from the Faith Google Sheet, replicated by Fivetran.
+      This staging model preserves the source columns and values without transformations.
+    columns:
+      - name: _row
+        description: Row identifier supplied by the Google Sheets connector.
+      - name: _fivetran_synced
+        description: Timestamp when Fivetran last synchronized this record; used for source freshness checks.
+      - name: notes
+        description: Free-text notes recorded for the customer.
+      - name: monthly_spend_
+        description: Monthly spend value as recorded in the sheet; currency and formatting are preserved from the source.
+      - name: full_name
+        description: Customer's full name as recorded in the sheet.
+      - name: state_region
+        description: State or region in the customer's address.
+      - name: phone_
+        description: Customer's phone number as recorded in the sheet.
+      - name: city
+        description: City in the customer's address.
+      - name: plan_type
+        description: Plan type recorded for the customer.
+      - name: zip_postcode
+        description: ZIP code or postcode in the customer's address.
+      - name: street_address
+        description: Customer's street address as recorded in the sheet.
+      - name: cust_id
+        description: Customer identifier as recorded in the sheet.
+      - name: signup_date
+        description: Customer signup date as recorded in the sheet, without conversion or normalization.
+      - name: e_mail_address
+        description: Customer's email address as recorded in the sheet.
