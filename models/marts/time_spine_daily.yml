@@ -1,0 +1,12 @@
+models:
+  - name: time_spine_daily
+    description: A continuous daily calendar from 2000-01-01 through 2039-12-31 for Semantic Layer time-based joins.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: The unique calendar date at daily grain.
+        granularity: day
+        data_tests:
+          - not_null
+          - unique

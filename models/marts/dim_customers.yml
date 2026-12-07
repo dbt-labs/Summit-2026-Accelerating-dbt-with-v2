@@ -4,12 +4,18 @@ models:
     providing insights into customer behavior and spending patterns. It includes details
     such as the customer's first and last order dates, total spending, and whether
     they are a return customer.
+  semantic_model:
+    enabled: true
+  agg_time_dimension: first_ordered_at
   columns:
   - name: customer_id
     description: A unique identifier for each customer.
+    entity:
+      name: customer
+      type: primary
     data_tests:
-      - unique
       - not_null
+      - unique
   - name: customer_name
     description: The name of the customer.
     data_tests:
@@ -26,7 +32,30 @@ models:
     description: The total amount spent by the customer including tax.
   - name: is_return_customer
     description: Indicates whether the customer has made more than one order.
+    dimension:
+      type: categorical
   - name: first_ordered_at
     description: The date and time when the customer placed their first order.
+    granularity: day
+    dimension:
+      type: time
   - name: last_ordered_at
     description: The date and time when the customer placed their most recent order.
+    granularity: day
+    dimension:
+      type: time
+  metrics:
+  - name: customer_count
+    description: Distinct customers, including customers without orders in unfiltered totals.
+      Time-based queries use first-order cohorts and exclude customers without a first order date.
+    type: simple
+    label: Customer count
+    agg: count_distinct
+    expr: customer_id
+  - name: customer_lifetime_spend
+    description: Total customer lifetime spend including tax. When grouped by first order date,
+      this is lifetime spend for the acquisition cohort, not revenue earned during that period.
+    type: simple
+    label: Customer lifetime spend
+    agg: sum
+    expr: total_spend
